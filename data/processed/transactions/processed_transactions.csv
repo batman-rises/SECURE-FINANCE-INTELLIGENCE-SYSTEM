@@ -1,0 +1,9 @@
+transaction_id,amount,timestamp,sender_account,receiver_account,is_fraud,transaction_hour,transaction_day,is_night,transaction_type_deposit,transaction_type_payment,transaction_type_transfer,transaction_type_withdrawal,location_Bhubaneswar,location_Chennai,location_Delhi,location_Kolkata,location_Mumbai
+TXN001,25000,2026-12-01 10:30:00,ACC1001,ACC2001,1,10,1,0,0,0,1,0,0,0,0,1,0
+TXN002,1500,2026-12-01 11:15:00,ACC1002,ACC2002,0,11,1,0,0,1,0,0,0,0,1,0,0
+TXN003,50000,2026-12-01 12:00:00,ACC1003,ACC2003,1,12,1,0,0,0,0,1,0,0,0,0,1
+TXN004,750,2026-12-01 13:20:00,ACC1004,ACC2004,0,13,1,0,1,0,0,0,1,0,0,0,0
+TXN005,3200,2026-12-01 14:10:00,ACC1005,ACC2005,0,14,1,0,0,1,0,0,0,0,0,1,0
+TXN006,18000,2026-12-01 15:45:00,ACC1006,ACC2006,1,15,1,0,0,0,1,0,0,1,0,0,0
+TXN007,950,2026-12-01 16:30:00,ACC1007,ACC2007,0,16,1,0,0,1,0,0,0,0,1,0,0
+TXN008,12000,2026-12-01 17:00:00,ACC1008,ACC2008,0,17,1,0,0,0,0,1,0,0,0,0,1

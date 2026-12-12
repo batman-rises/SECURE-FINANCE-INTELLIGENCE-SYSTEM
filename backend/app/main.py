@@ -1,10 +1,13 @@
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import APP_NAME, APP_VERSION
 from app.database import client, db
 from app.auth.routes import router as auth_router
-
+from app.institutions.routes import router as institutions_router
+from app.institutions.data_routes import router as institution_data_router
+from app.transactions.routes import router as transactions_router
 
 app = FastAPI(
     title=APP_NAME,
@@ -13,6 +16,7 @@ app = FastAPI(
 )
 
 
+# Configure CORS to allow requests from the local and deployed frontend.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -25,8 +29,14 @@ app.add_middleware(
 )
 
 
+# Register the application's API routers.
+# Register authentication, institution management and institution data APIs.
 app.include_router(auth_router)
+app.include_router(institutions_router)
+app.include_router(institution_data_router)
 
+# Register transaction data APIs.
+app.include_router(transactions_router)
 
 @app.get("/")
 def root():
