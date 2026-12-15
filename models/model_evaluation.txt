@@ -1,0 +1,36 @@
+# SFIS — Fraud Detection Model Evaluation
+
+## Dataset
+Credit Card Fraud Detection Dataset
+
+## Selected Model
+Random Forest Classifier
+
+## Model Configuration
+- Number of estimators: 100
+- Class weight: Balanced
+- Random state: 42
+- Classification threshold: 0.3
+
+## Dataset Split
+- Training: 60%
+- Validation: 20%
+- Testing: 20%
+
+## Final Test Results
+- Precision: 92.50%
+- Recall: 77.89%
+- F1-score: 0.847
+- PR-AUC: 0.8166
+- ROC-AUC: 0.9443
+
+## Confusion Matrix
+- True Negatives: 56,645
+- False Positives: 6
+- False Negatives: 21
+- True Positives: 74
+
+## Conclusion
+The Random Forest classifier achieved strong baseline performance on the held-out test dataset. It demonstrated high precision and a reasonable fraud detection recall.
+
+Further experiments are required to improve recall, assess robustness, and evaluate the model on institution-specific transaction datasets.
