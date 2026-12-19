@@ -1,4 +1,11 @@
 
+
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT))
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -8,6 +15,8 @@ from app.auth.routes import router as auth_router
 from app.institutions.routes import router as institutions_router
 from app.institutions.data_routes import router as institution_data_router
 from app.transactions.routes import router as transactions_router
+from app.transactions.prediction_routes import router as prediction_router
+
 
 app = FastAPI(
     title=APP_NAME,
@@ -37,6 +46,7 @@ app.include_router(institution_data_router)
 
 # Register transaction data APIs.
 app.include_router(transactions_router)
+app.include_router(prediction_router)
 
 @app.get("/")
 def root():
