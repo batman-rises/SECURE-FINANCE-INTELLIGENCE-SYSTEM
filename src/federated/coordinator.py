@@ -8,37 +8,38 @@ What will it do?
 6. Update the global model.
 This completes one Federated Learning round.
 """
+
+import pandas as pd
+from pathlib import Path
+
 from src.federated.model import FraudDetectionModel
 from src.federated.data_loader import create_shared_scaler
 from src.federated.local_training import train_local_model
-from src.federated.aggregator import federated_averaging
+from src.federated.secure_aggregation import secure_aggregate
+
+
+DATA_DIR = Path("data/processed/federated")
 
 
 def run_federated_round(epochs=1):
-    """
-    Coordinate one round of Federated Learning
-    between three simulated financial institutions.
-    """
 
-    # STEP 1: Initialise the global fraud detection model
+    # Initialise the global fraud detection model
     global_model = FraudDetectionModel(input_size=30)
 
-    # STEP 2: Create the shared feature scaler
+    # Create the scaler using training data
     scaler = create_shared_scaler()
 
-    # STEP 3: Define the participating institutions
+    # Participating financial institutions
     institutions = ["bank_a", "bank_b", "bank_c"]
 
-    # Store locally trained models and their dataset sizes
     local_models = []
     data_sizes = []
 
-    # STEP 4: Send the global model to each institution
+    # Train a local model at each institution
     for institution in institutions:
 
         print(f"\nTraining {institution}...")
 
-        # Each institution trains a local copy of the global model
         local_model = train_local_model(
             institution_name=institution,
             scaler=scaler,
@@ -46,22 +47,37 @@ def run_federated_round(epochs=1):
             epochs=epochs
         )
 
-        # Collect the updated local model
         local_models.append(local_model)
 
-        # Record the number of local training records
-        data_sizes.append(94935 if institution == "bank_a" else 94936)
+        # Dynamically calculate the institution's dataset size
+        data = pd.read_csv(DATA_DIR / f"{institution}.csv")
+        data_sizes.append(len(data))
 
-    # STEP 5: Aggregate local model parameters using FedAvg
-    global_parameters = federated_averaging(
-        local_models,
-        data_sizes
-    )
+    # Calculate the total number of training records
+    total_data = sum(data_sizes)
 
-    # STEP 6: Update the global model with aggregated parameters
+    # Prepare weighted local model contributions
+    weighted_updates = {}
+
+    for institution, local_model, data_size in zip(
+        institutions, local_models, data_sizes
+    ):
+
+        # Calculate the institution's contribution weight
+        weight = data_size / total_data
+
+        # Multiply each model parameter by its contribution weight
+        weighted_updates[institution] = {
+            name: parameter * weight
+            for name, parameter in local_model.state_dict().items()
+        }
+
+    # Aggregate weighted contributions using pairwise additive masking
+    global_parameters = secure_aggregate(weighted_updates)
+
+    # Update the global model with aggregated parameters
     global_model.load_state_dict(global_parameters)
 
-    print("\nFederated Learning round completed!")
+    print("\nFederated Learning with secure aggregation completed!")
 
-    # Return the updated global model
     return global_model
