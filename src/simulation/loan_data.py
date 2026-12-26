@@ -38,13 +38,24 @@ def generate_loan_data(number_of_loans=1000):
     # A loan overdue for more than 90 days is classified as NPA
     npa_status = (overdue_days > 90).astype(int)
 
+        # Synthetic risk assumptions for each loan
+    probability_of_default = rng.uniform(
+        0.01, 0.20, size=number_of_loans
+    ).round(4)
+
+    loss_given_default = rng.uniform(
+        0.20, 0.70, size=number_of_loans
+    ).round(4)
+
     # Create a structured DataFrame
     loan_data = pd.DataFrame({
         "loan_id": loan_ids,
         "sanctioned_amount": sanctioned_amounts,
         "outstanding_amount": outstanding_amounts.round(2),
         "overdue_days": overdue_days,
-        "is_npa": npa_status
+        "is_npa": npa_status,
+        "probability_of_default": probability_of_default,
+        "loss_given_default": loss_given_default
     })
 
     return loan_data
