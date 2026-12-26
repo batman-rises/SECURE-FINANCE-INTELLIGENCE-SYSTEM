@@ -4,6 +4,7 @@ import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import FinancialRisk from "./pages/FinancialRisk";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -22,6 +23,14 @@ function App() {
           element={
             <ProtectedRoute>
               <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/risk-analysis"
+          element={
+            <ProtectedRoute>
+              <FinancialRisk />
             </ProtectedRoute>
           }
         />
