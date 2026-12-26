@@ -17,6 +17,7 @@ from app.institutions.data_routes import router as institution_data_router
 from app.transactions.routes import router as transactions_router
 from app.transactions.prediction_routes import router as prediction_router
 from app.transactions.risk_routes import router as risk_router
+from app.simulation.routes import router as simulation_router
 
 app = FastAPI(
     title=APP_NAME,
@@ -50,6 +51,9 @@ app.include_router(prediction_router)
 
 # Register institutional risk analysis APIs.
 app.include_router(risk_router)
+
+# Register financial risk simulation APIs.
+app.include_router(simulation_router)
 
 @app.get("/")
 def root():
